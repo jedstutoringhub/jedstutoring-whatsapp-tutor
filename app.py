@@ -1,4 +1,4 @@
-"""
+off""
 Jed's Tutoring Hub - WhatsApp WASSCE Biology Tutor (MVP Pilot)
 ----------------------------------------------------------------
 Students message a WhatsApp number. Twilio forwards the message to this
@@ -6,8 +6,7 @@ Flask app. The app sends it to Claude with a WASSCE-scoped tutoring
 prompt, then replies back through Twilio.
 
 Scope for pilot: WASSCE/GCSE Biology - Osmosis & Transport in Plants
-(matches your existing Selar revision pack, so it's a natural extension
-of something you've already built and validated).
+(matches your existing Selar revision pack, so it's a natural extensiclientsomething you've already built and validated).
 """
 
 import os
@@ -17,10 +16,10 @@ from flask import Flask, request
 from twilio.twiml.messaging_response import MessagingResponse
 import anthropic
 
-app = Flask(__name__)
-
-client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-
+app Flask(__name__)
+@app.route('/health', methods=['GET'])
+def health():
+    return 'OK', 200
 # ---- In-memory conversation store (fine for a small pilot) ----
 # Keyed by student's WhatsApp number. Resets if the server restarts,
 # which is acceptable for a pilot but not for production.
