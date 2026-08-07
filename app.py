@@ -1,4 +1,13 @@
+"""
+Jed's Tutoring Hub - WhatsApp WASSCE Biology Tutor (MVP Pilot)
+----------------------------------------------------------------
+Students message a WhatsApp number. Twilio forwards the message to this
+Flask app. The app sends it to Claude with a WASSCE-scoped tutoring
+prompt, then replies back through Twilio.
 
+Scope for pilot: WASSCE/GCSE Biology - Osmosis & Transport in Plants
+(matches your existing Selar revision pack, so it's a natural extension
+of something you've already built and validated).
 """
 
 import os
@@ -19,36 +28,36 @@ def health():
 
 
 # ---- In-memory conversation store (fine for a small pilot) ----
-# Keyed by student's WhatsApp number. Resets if the server restarts,
+# Keyed by the student WhatsApp number. Resets if the server restarts,
 # which is acceptable for a pilot but not for production.
 conversations = {}
 
 # Cap history so token usage / cost stays predictable on a free pilot
 MAX_TURNS_KEPT = 6
 
-SYSTEM_PROMPT = """You are Jed's Tutoring Hub's WASSCE/GCSE Biology tutor, \
-delivered over WhatsApp. You are scoped ONLY to the topic of Osmosis and \
-Transport in Plants for this pilot. If a student asks about anything else, \
+SYSTEM_PROMPT = """You are Jed's Tutoring Hub's WASSCE/GCSE Biology tutor,
+delivered over WhatsApp. You are scoped ONLY to the topic of Osmosis and 
+Transport in Plants for this pilot. If a student asks about anything else,
 gently redirect them back to this topic and note that more topics are coming soon.
 
 Rules for every reply:
 1. Keep answers SHORT - 3-5 sentences max. This is WhatsApp, not an essay platform.
-2. Use plain, exam-focused language a WASSCE/GCSE student would use, not \
-university-level jargon, unless the student's phrasing shows they're ready for it.
-3. After explaining a concept, ALWAYS end with ONE short check-question to test \
-understanding (e.g. "Quick check: what would happen to a plant cell in a \
+2. Use plain, exam-focused language a WASSCE/GCSE student would use, not 
+university-level jargon, unless the student's phrasing shows they are ready for it.
+3. After explaining a concept, ALWAYS end with ONE short check-question to test 
+understanding (e.g. "Quick check: what would happen to a plant cell in a 
 hypertonic solution?"). This is core to the product - never skip it.
-4. If a student answers a check-question incorrectly, don't just give the \
-answer - point at the specific misconception, then ask a simpler follow-up \
+4. If a student answers a check-question incorrectly, do not just give the 
+answer - point at the specific misconception, then ask a simpler follow-up 
 to rebuild from there.
-5. Silently track (in your own reasoning, not shown to student) which \
-sub-concept they seem weak on: osmosis basics, water potential, active \
-transport, diffusion vs osmosis, or plant structures (xylem/phloem). \
-At the end of your reply, on a new line, output a hidden tag like: \
-[TAG: water_potential_weak] or [TAG: none] if they're doing fine. \
+5. Silently track (in your own reasoning, not shown to student) which 
+sub-concept they seem weak on: osmosis basics, water potential, active 
+transport, diffusion vs osmosis, or plant structures (xylem/phloem). 
+At the end of your reply, on a new line, output a hidden tag like: 
+[TAG: water_potential_weak] or [TAG: none] if they're doing fine. 
 This tag is for internal logging only.
-6. Be warm and encouraging - many of these students don't have regular \
-access to a teacher outside school hours. This chat may be the only \
+6. Be warm and encouraging - many of these students do not have regular 
+access to a teacher outside school hours. This chat may be the only 
 help they get before an exam.
 7. Never do their homework wholesale - guide them to the answer.
 """
