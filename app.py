@@ -32,7 +32,7 @@ Transport in Plants for this pilot. If a student asks about anything else, \
 gently redirect them back to this topic and note that more topics are coming soon.
 
 Rules for every reply:
-1. Keep answers SHORT â€” 3-5 sentences max. This is WhatsApp, not an essay platform.
+1. Keep answers SHORT - 3-5 sentences max. This is WhatsApp, not an essay platform.
 2. Use plain, exam-focused language a WASSCE/GCSE student would use, not \
 university-level jargon, unless the student's phrasing shows they're ready for it.
 3. After explaining a concept, ALWAYS end with ONE short check-question to test \
@@ -56,7 +56,7 @@ help they get before an exam.
 
 def trim_history(history: list) -> list:
     """Keep the last MAX_TURNS_KEPT messages, but never start the slice on
-    an assistant message â€” Claude's API requires the first message in a
+    an assistant message - Claude's API requires the first message in a
     request to have role 'user'. A plain [-N:] slice can land mid-pair
     once a conversation runs long, which crashes the request."""
     trimmed = history[-MAX_TURNS_KEPT:]
@@ -78,13 +78,13 @@ def get_claude_reply(student_number: str, student_message: str) -> tuple[str, st
             messages=trim_history(history),
         )
         full_reply = response.content[0].text
-    except Exception as exc:  # noqa: BLE001 â€” keep the bot alive on API hiccups
+    except Exception as exc:  # noqa: BLE001 - keep the bot alive on API hiccups
         print(f"[get_claude_reply] Claude API error: {exc}")
-        # Don't save this failed turn into history â€” let the student retry cleanly
+        # Don't save this failed turn into history - let the student retry cleanly
         history.pop()
         conversations[student_number] = history
         return (
-            "Sorry, I couldn't process that just now â€” please resend your "
+            "Sorry, I couldn't process that just now - please resend your "
             "question in a moment.",
             "api_error",
         )
@@ -143,8 +143,8 @@ def health_check():
 
 @app.route("/export", methods=["GET"])
 def export_log():
-    """Download the raw pilot log. Render's free tier disk is ephemeral â€”
-    the service can restart and wipe local files â€” so back this up
+    """Download the raw pilot log. Render's free tier disk is ephemeral -
+    the service can restart and wipe local files - so back this up
     regularly (once a day during the pilot) rather than trusting it'll
     still be there later. Protected by a simple shared-secret query param
     so the log isn't world-readable."""
